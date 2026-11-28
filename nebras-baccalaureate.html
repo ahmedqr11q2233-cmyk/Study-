@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَبراس AI | منصة البكالوريا المصرية الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070B14;
+    --surface: #0F172A;
+    --surface-2: #1E293B;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --primary: #3B82F6;
+    --primary-hover: #2563EB;
+    --accent: #10B981;
+    --gold: #F59E0B;
+    --danger: #EF4444;
+    --radius: 16px;
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --muted: #475569;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  button, input, select, textarea { font-family: inherit; }
+
+  /* Navbar */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] .nav { background: rgba(255, 255, 255, 0.9); }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 22px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; padding: 2px 10px; border-radius: 8px; font-size: 14px;
+  }
+  .nav-links { display: flex; gap: 22px; color: var(--muted); font-weight: 600; font-size: 15px; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .icon-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+  }
+
+  /* Container */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 48px; text-align: center; position: relative;
+  }
+  .hero::before {
+    content: ""; position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(circle, rgba(59,130,246,0.22), transparent 70%);
+    pointer-events: none; z-index: -1;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59, 130, 246, 0.14); color: #60A5FA;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 6px 16px; border-radius: 99px; font-size: 14px; font-weight: 700; margin-bottom: 18px;
+  }
+  [data-theme="light"] .tag { color: var(--primary); }
+  .hero h1 {
+    font-size: clamp(32px, 5.5vw, 56px); font-weight: 800; line-height: 1.25;
+    max-width: 820px; margin: 0 auto 18px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, #3B82F6, #10B981);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 30px;
+  }
+  .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--primary); color: #fff; border: none;
+    padding: 13px 28px; border-radius: 12px; font-weight: 700; font-size: 16px;
+    cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-main:hover { background: var(--primary-hover); transform: translateY(-2px); }
+  .btn-sec {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer;
+  }
+
+  /* Workspace Grid (Tutor + Tools) */
+  .section { padding: 36px 0; }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+  }
+  .sec-head h2 { font-size: 26px; font-weight: 800; }
+  .sec-head p { color: var(--muted); font-size: 15px; }
+
+  .workspace {
+    display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start;
+  }
+  @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .nav-links { display: none; } }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .panel h3 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .input, .select, .textarea {
+    width: 100%; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px;
+  }
+  .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--primary); }
+
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mode-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .mode-btn.active { background: rgba(59, 130, 246, 0.16); border-color: var(--primary); color: #60A5FA; }
+  [data-theme="light"] .mode-btn.active { color: var(--primary); }
+
+  /* Chat Area */
+  .chat-shell {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); display: flex; flex-direction: column; height: 610px;
+  }
+  .chat-top {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .status-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: inline-block; margin-inline-end: 6px;
+  }
+  .status-dot.ready { background: var(--accent); }
+  .messages {
+    flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .msg {
+    max-width: 85%; padding: 13px 16px; border-radius: 14px; font-size: 15px; white-space: pre-wrap; line-height: 1.75;
+  }
+  .msg.user {
+    align-self: flex-start; background: var(--primary); color: #fff; border-bottom-right-radius: 4px;
+  }
+  .msg.ai {
+    align-self: flex-end; background: var(--surface-2); border: 1px solid var(--border); border-bottom-left-radius: 4px;
+  }
+  .msg img.preview { max-width: 220px; border-radius: 8px; display: block; margin-bottom: 8px; }
+
+  .quick-prompts {
+    padding: 8px 18px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border);
+  }
+  .qp {
+    white-space: nowrap; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--muted); padding: 5px 12px; border-radius: 99px; font-size: 12px; cursor: pointer;
+  }
+  .qp:hover { border-color: var(--primary); color: var(--text); }
+
+  .chat-form {
+    padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-end;
+  }
+  .chat-form textarea {
+    flex: 1; resize: none; height: 48px; max-height: 120px;
+  }
+
+  /* Tracks & Study Planner Cards */
+  .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    transition: 0.2s;
+  }
+  .card:hover { border-color: var(--primary); transform: translateY(-3px); }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .card-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    max-width: 460px; width: 100%; padding: 24px;
+  }
+  .modal h3 { margin-bottom: 8px; font-size: 20px; }
+  .modal p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+    color: var(--muted); font-size: 14px; margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">نَبراس <span class="brand-badge">AI</span></a>
+    <div class="nav-links">
+      <a href="#tutor">المدرس الذكي</a>
+      <a href="#tracks">مسارات البكالوريا</a>
+      <a href="#planner">مولّد خطة المذاكرة</a>
+    </div>
+    <div class="nav-actions">
+      <div class="pill" title="نقاط المذاكرة">🔥 <span id="xpCount">0</span> XP</div>
+      <button class="icon-btn" id="openKeyModal">🔑 مفتاح OpenAI</button>
+      <button class="icon-btn" id="themeBtn">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="tag">🇪🇬 مصمم خصيصًا لنظام البكالوريا المصرية الجديد</div>
+  <h1>افهم المنهج بعمق وحل أصعب الأسئلة مع <span>مدرّسك الشخصي</span></h1>
+  <p>اسأل في أي مادة، ارفع صورة مسألة من كتابك، اطلب تلخيص درس، أو ولّد امتحان تدريبي فوري بالذكاء الاصطناعي.</p>
+  <div class="hero-btns">
+    <a href="#tutor" class="btn-main">ابدأ المذاكرة الآن 🚀</a>
+    <button class="btn-sec" id="heroKeyBtn">إعداد مفتاح OpenAI</button>
+  </div>
+</header>
+
+<section id="tutor" class="section container">
+  <div class="sec-head">
+    <div>
+      <h2>غرفة المذاكرة الذكية</h2>
+      <p>اختار المادة وأسلوب الشرح، واكتب سؤالك أو صوّره</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- Sidebar Controls -->
+    <aside class="panel">
+      <h3>🎛️ إعدادات الحصة</h3>
+
+      <div class="field">
+        <label>المادة الدراسية</label>
+        <select id="subjectSel" class="select">
+          <option value="الفيزياء">الفيزياء</option>
+          <option value="الكيمياء">الكيمياء</option>
+          <option value="الأحياء">الأحياء</option>
+          <option value="الرياضيات">الرياضيات</option>
+          <option value="البرمجة وعلوم الحاسب">البرمجة وعلوم الحاسب</option>
+          <option value="اللغة العربية">اللغة العربية</option>
+          <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+          <option value="التاريخ">التاريخ</option>
+          <option value="الجغرافيا">الجغرافيا</option>
+          <option value="الاقتصاد وإدارة الأعمال">الاقتصاد وإدارة الأعمال</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>لغة الشرح</label>
+        <select id="langStyle" class="select">
+          <option value="عامية مصرية">عامية مصرية مبسطة</option>
+          <option value="عربية فصحى">عربية فصحى واضحة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>وضع المساعدة</label>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-btn active" data-mode="solve">✅ حل مباشر</button>
+          <button type="button" class="mode-btn" data-mode="explain">💡 شرح من الصفر</button>
+          <button type="button" class="mode-btn" data-mode="summary">📝 تلخيص درس</button>
+          <button type="button" class="mode-btn" data-mode="quiz">🎯 اختبرني</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <label>حالة الاتصال بـ OpenAI</label>
+        <div style="font-size:13px; color:var(--muted);" id="keyStatusText">
+          <span class="status-dot" id="statusDot"></span>لم يتم إدخال المفتاح بعد
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chat Box -->
+    <div class="chat-shell">
+      <div class="chat-top">
+        <strong id="activeHeader">الحصة الحالية: الفيزياء (حل مباشر)</strong>
+        <button type="button" class="icon-btn" id="clearChatBtn" style="font-size:12px;">مسح المحادثة</button>
+      </div>
+
+      <div class="messages" id="chatLog">
+        <div class="msg ai">أهلاً بيك في منصة نَبراس 👋
+أنا جاهز أساعدك في كل مواد البكالوريا المصرية.
+• اكتب سؤالك أو مسألتك تحت.
+• أو اضغط على 📷 لرفع صورة سؤال من الكتاب أو المذكرة.
+• تقدر تغيّر وضع المساعدة من القائمة الجانبية (حل مباشر، شرح من الصفر، تلخيص، أو اختبار).</div>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="qp" data-text="اشرح لي الدرس ده كأني أول مرة أسمع عنه مع مثال من الحياة.">💡 اشرح من الصفر</button>
+        <button type="button" class="qp" data-text="اعمل لي 3 أسئلة اختيار من متعدد بمستوى امتحان البكالوريا في المادة دي.">🎯 اعمل لي اختبار سريع</button>
+        <button type="button" class="qp" data-text="لخص لي أهم القوانين والملاحظات اللي بتيجي في الامتحان.">📌 أهم نقاط الامتحان</button>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <input type="file" id="imgInput" accept="image/*" hidden>
+        <button type="button" class="icon-btn" id="imgBtn" title="ارفع صورة سؤال">📷</button>
+        <textarea id="promptInput" class="textarea" placeholder="اكتب سؤالك هنا... (Enter للإرسال)"></textarea>
+        <button type="submit" class="btn-main" id="sendBtn" style="padding:11px 20px;">إرسال</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="tracks" class="section container">
+  <div class="sec-head">
+    <div>
+      <h2>مسارات البكالوريا المصرية</h2>
+      <p>اضغط على أي مسار لبدء جلسة مذاكرة مخصصة لمواده</p>
+    </div>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <h3>🧬 مسار العلوم والحياة</h3>
+      <p>يشمل الفيزياء، الكيمياء، والأحياء للطلاب المهتمين بالمجالات الطبية والعلمية.</p>
+      <button type="button" class="card-btn" data-sub="الأحياء">ابدأ مذاكرة الأحياء ←</button>
+    </div>
+    <div class="card">
+      <h3>💻 مسار الهندسة وعلوم الحاسب</h3>
+      <p>يركز على الرياضيات المتقدمة، الفيزياء، والبرمجة والذكاء الاصطناعي.</p>
+      <button type="button" class="card-btn" data-sub="البرمجة وعلوم الحاسب">ابدأ مذاكرة البرمجة ←</button>
+    </div>
+    <div class="card">
+      <h3>📊 مسار الأعمال والآداب</h3>
+      <p>يغطي الاقتصاد، الإدارة، التاريخ، الجغرافيا، واللغات بأساليب تحليلية حديثة.</p>
+      <button type="button" class="card-btn" data-sub="التاريخ">ابدأ مذاكرة التاريخ ←</button>
+    </div>
+  </div>
+</section>
+
+<section id="planner" class="section container">
+  <div class="panel">
+    <div class="sec-head" style="margin-bottom:12px;">
+      <div>
+        <h2>🗓️ مولّد جدول المذاكرة الذكي</h2>
+        <p>حدد عدد ساعاتك اليومية والمادة الصعبة وهنجهز لك جدول عملي فورًا</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <select id="hoursSel" class="select" style="width:auto;">
+        <option value="3 ساعات">3 ساعات يوميًا</option>
+        <option value="5 ساعات" selected>5 ساعات يوميًا</option>
+        <option value="7 ساعات">7 ساعات يوميًا</option>
+      </select>
+      <input type="text" id="focusInput" class="input" placeholder="اكتب المواد اللي محتاجة تركيز أكتر (مثلاً: الفيزياء والرياضة)" style="flex:1; min-width:220px;">
+      <button type="button" class="btn-main" id="genPlanBtn">ولّد الجدول الآن ✨</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">نَبراس AI – منصة تعليمية مستقلة لطلاب البكالوريا المصرية • جاهزة للاستضافة على GitHub Pages</div>
+</footer>
+
+<!-- API Key Modal -->
+<div class="modal-bg" id="keyModal">
+  <div class="modal">
+    <h3>🔑 إعداد مفتاح OpenAI API</h3>
+    <p>يتم حفظ المفتاح محليًا في متصفحك فقط (LocalStorage) ولا يتم إرساله لأي جهة غير خوادم OpenAI الرسمية.</p>
+    <div class="field">
+      <label>مفتاح OpenAI (يبدأ بـ sk-)</label>
+      <input type="password" id="apiKeyInput" class="input" placeholder="sk-proj-..." dir="ltr">
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+      <button type="button" class="btn-sec" id="closeModalBtn" style="padding:9px 16px; font-size:14px;">إلغاء</button>
+      <button type="button" class="btn-main" id="saveKeyBtn" style="padding:9px 18px; font-size:14px;">حفظ وتشغيل</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Theme Toggle
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.onclick = () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    document.documentElement.setAttribute('data-theme', isLight ? 'dark' : 'light');
+    themeBtn.textContent = isLight ? '☀️' : '🌙';
+  };
+
+  // XP Counter
+  let xp = parseInt(localStorage.getItem('nebras_xp') || '0', 10);
+  const xpEl = document.getElementById('xpCount');
+  const addXP = (n) => {
+    xp += n;
+    localStorage.setItem('nebras_xp', xp);
+    xpEl.textContent = xp;
+  };
+  addXP(0);
+
+  // Key Modal Logic
+  const keyModal = document.getElementById('keyModal');
+  const apiKeyInput = document.getElementById('apiKeyInput');
+  const statusDot = document.getElementById('statusDot');
+  const keyStatusText = document.getElementById('keyStatusText');
+
+  function updateKeyUI() {
+    const k = localStorage.getItem('nebras_openai_key') || '';
+    apiKeyInput.value = k;
+    if (k.startsWith('sk-')) {
+      keyStatusText.innerHTML = '<span class="status-dot ready"></span>متصل وجاهز للعمل';
+    } else {
+      keyStatusText.innerHTML = '<span class="status-dot"></span>لم يتم إدخال المفتاح بعد';
+    }
+  }
+  updateKeyUI();
+
+  document.getElementById('openKeyModal').onclick = () => keyModal.classList.add('open');
+  document.getElementById('heroKeyBtn').onclick = () => keyModal.classList.add('open');
+  document.getElementById('closeModalBtn').onclick = () => keyModal.classList.remove('open');
+  document.getElementById('saveKeyBtn').onclick = () => {
+    const val = apiKeyInput.value.trim();
+    if (!val.startsWith('sk-')) {
+      alert('من فضلك أدخل مفتاح OpenAI صحيح يبدأ بـ sk-');
+      return;
+    }
+    localStorage.setItem('nebras_openai_key', val);
+    updateKeyUI();
+    keyModal.classList.remove('open');
+  };
+
+  // Modes & Subjects
+  let currentMode = 'solve';
+  const modeNames = {
+    solve: 'حل مباشر',
+    explain: 'شرح من الصفر',
+    summary: 'تلخيص درس',
+    quiz: 'اختبرني'
+  };
+  const subjectSel = document.getElementById('subjectSel');
+  const activeHeader = document.getElementById('activeHeader');
+
+  function refreshHeader() {
+    activeHeader.textContent = `الحصة الحالية: ${subjectSel.value} (${modeNames[currentMode]})`;
+  }
+  subjectSel.onchange = refreshHeader;
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      refreshHeader();
+    };
+  });
+
+  document.querySelectorAll('.card-btn').forEach(btn => {
+    btn.onclick = () => {
+      subjectSel.value = btn.dataset.sub;
+      refreshHeader();
+      document.getElementById('tutor').scrollIntoView({ behavior: 'smooth' });
+    };
+  });
+
+  // Chat Engine
+  const chatLog = document.getElementById('chatLog');
+  const promptInput = document.getElementById('promptInput');
+  const imgInput = document.getElementById('imgInput');
+  const imgBtn = document.getElementById('imgBtn');
+  const sendBtn = document.getElementById('sendBtn');
+  let history = [];
+  let isSending = false;
+
+  imgBtn.onclick = () => imgInput.click();
+  imgInput.onchange = () => {
+    imgBtn.textContent = imgInput.files[0] ? '✅' : '📷';
+  };
+
+  document.getElementById('clearChatBtn').onclick = () => {
+    history = [];
+    chatLog.innerHTML = '<div class="msg ai">تم بدء حصة جديدة! اكتب سؤالك الآن.</div>';
+  };
+
+  document.querySelectorAll('.qp').forEach(btn => {
+    btn.onclick = () => {
+      promptInput.value = btn.dataset.text;
+      promptInput.focus();
+    };
+  });
+
+  document.getElementById('genPlanBtn').onclick = () => {
+    const hrs = document.getElementById('hoursSel').value;
+    const focus = document.getElementById('focusInput').value.trim() || 'جميع المواد';
+    promptInput.value = `اعمل لي جدول مذاكرة أسبوعي عملي لنظام البكالوريا المصرية بمعدل ${hrs} يوميًا، مع تركيز إضافي على: ${focus}.`;
+    document.getElementById('tutor').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+  };
+
+  promptInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+    }
+  });
+
+  function appendMessage(role, text, imgUrl) {
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    if (imgUrl) {
+      const im = document.createElement('img');
+      im.src = imgUrl;
+      im.className = 'preview';
+      div.appendChild(im);
+    }
+    const span = document.createElement('span');
+    span.textContent = text;
+    div.appendChild(span);
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return span;
+  }
+
+  function toDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('chatForm').onsubmit = async (e) => {
+    e.preventDefault();
+    if (isSending) return;
+
+    const apiKey = localStorage.getItem('nebras_openai_key') || '';
+    if (!apiKey.startsWith('sk-')) {
+      keyModal.classList.add('open');
+      return;
+    }
+
+    const text = promptInput.value.trim();
+    const file = imgInput.files[0];
+    if (!text && !file) return;
+
+    isSending = true;
+    sendBtn.disabled = true;
+    promptInput.value = '';
+
+    let dataUrl = null;
+    if (file) {
+      dataUrl = await toDataURL(file);
+    }
+
+    appendMessage('user', text || 'حل السؤال الموجود في الصورة', dataUrl);
+
+    const modeInstructions = {
+      solve: 'ابدأ بالإجابة النهائية المباشرة في سطر واحد بعنوان «الإجابة:» ثم اشرح خطوات الحل بوضوح.',
+      explain: 'اشرح الفكرة من الصفر بأسلوب مبسط مع أمثلة توضيحية من الواقع.',
+      summary: 'لخّص الموضوع في نقاط منظمة وقوانين مركزة سهلة المراجعة قبل الامتحان.',
+      quiz: 'اطرح على الطالب سؤال اختيار من متعدد بمستوى امتحان البكالوريا وانتظر إجابته، أو صحح إجابته السابقة إن وجدت.'
+    };
+
+    const sysPrompt = `أنت "نَبراس"، مدرس ذكي متخصص في مناهج البكالوريا المصرية.
+المادة الحالية: ${subjectSel.value}.
+أسلوب اللغة: ${document.getElementById('langStyle').value}.
+المطلوب في هذه الجلسة: ${modeInstructions[currentMode]}
+كن دقيقًا علميًا، وإذا لم تكن متأكدًا من معلومة فاذكر ذلك بوضوح.`;
+
+    const userPayload = dataUrl
+      ? [
+          { type: 'text', text: text || 'اقرأ السؤال الموجود في الصورة وحله بالتفصيل.' },
+          { type: 'image_url', image_url: { url: dataUrl } }
+        ]
+      : text;
+
+    history.push({ role: 'user', content: userPayload });
+    const messages = [{ role: 'system', content: sysPrompt }, ...history];
+    const replySpan = appendMessage('ai', 'جاري التفكير وكتابة الإجابة...');
+
+    try {
+      const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + apiKey
+        },
+        body: JSON.stringify({
+          model: 'gpt-4o-mini',
+          messages: messages,
+          temperature: 0.4
+        })
+      });
+
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.error?.message || 'خطأ في الاتصال بـ OpenAI');
+      }
+
+      const answer = data.choices[0].message.content;
+      replySpan.textContent = answer;
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      history[history.length - 1] = { role: 'user', content: text || '[صورة سؤال]' };
+      history.push({ role: 'assistant', content: answer });
+      addXP(15);
+    } catch (err) {
+      history.pop();
+      replySpan.textContent = '⚠️ حدث خطأ: ' + err.message;
+    }
+
+    imgInput.value = '';
+    imgBtn.textContent = '📷';
+    isSending = false;
+    sendBtn.disabled = false;
+  };
+})();
+</script>
+</body>
+</html>
