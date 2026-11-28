@@ -18,7 +18,6 @@
     --primary-hover: #2563EB;
     --accent: #10B981;
     --gold: #F59E0B;
-    --danger: #EF4444;
     --radius: 16px;
   }
   [data-theme="light"] {
@@ -42,7 +41,6 @@
   a { text-decoration: none; color: inherit; }
   button, input, select, textarea { font-family: inherit; }
 
-  /* Navbar */
   .nav {
     position: sticky; top: 0; z-index: 50;
     background: rgba(15, 23, 42, 0.85);
@@ -54,10 +52,7 @@
     max-width: 1180px; margin: 0 auto; padding: 14px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 800; font-size: 22px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
   .brand-badge {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff; padding: 2px 10px; border-radius: 8px; font-size: 14px;
@@ -75,13 +70,9 @@
     padding: 7px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
   }
 
-  /* Container */
   .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  /* Hero */
-  .hero {
-    padding: 64px 0 48px; text-align: center; position: relative;
-  }
+  .hero { padding: 64px 0 48px; text-align: center; position: relative; }
   .hero::before {
     content: ""; position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
     width: 600px; height: 300px;
@@ -90,11 +81,11 @@
   }
   .tag {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(59, 130, 246, 0.14); color: #60A5FA;
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: rgba(16, 185, 129, 0.14); color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
     padding: 6px 16px; border-radius: 99px; font-size: 14px; font-weight: 700; margin-bottom: 18px;
   }
-  [data-theme="light"] .tag { color: var(--primary); }
+  [data-theme="light"] .tag { color: #059669; }
   .hero h1 {
     font-size: clamp(32px, 5.5vw, 56px); font-weight: 800; line-height: 1.25;
     max-width: 820px; margin: 0 auto 18px;
@@ -103,9 +94,7 @@
     background: linear-gradient(90deg, #3B82F6, #10B981);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero p {
-    color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 30px;
-  }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 30px; }
   .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   .btn-main {
     background: var(--primary); color: #fff; border: none;
@@ -118,23 +107,15 @@
     padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer;
   }
 
-  /* Workspace Grid (Tutor + Tools) */
   .section { padding: 36px 0; }
-  .sec-head {
-    display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
-  }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .sec-head h2 { font-size: 26px; font-weight: 800; }
   .sec-head p { color: var(--muted); font-size: 15px; }
 
-  .workspace {
-    display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start;
-  }
+  .workspace { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
   @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .nav-links { display: none; } }
 
-  .panel {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 20px;
-  }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
   .panel h3 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 
   .field { margin-bottom: 14px; }
@@ -153,7 +134,6 @@
   .mode-btn.active { background: rgba(59, 130, 246, 0.16); border-color: var(--primary); color: #60A5FA; }
   [data-theme="light"] .mode-btn.active { color: var(--primary); }
 
-  /* Chat Area */
   .chat-shell {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); display: flex; flex-direction: column; height: 610px;
@@ -162,46 +142,26 @@
     padding: 14px 18px; border-bottom: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   }
-  .status-dot {
-    width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: inline-block; margin-inline-end: 6px;
-  }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: inline-block; margin-inline-end: 6px; }
   .status-dot.ready { background: var(--accent); }
-  .messages {
-    flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px;
-  }
-  .msg {
-    max-width: 85%; padding: 13px 16px; border-radius: 14px; font-size: 15px; white-space: pre-wrap; line-height: 1.75;
-  }
-  .msg.user {
-    align-self: flex-start; background: var(--primary); color: #fff; border-bottom-right-radius: 4px;
-  }
-  .msg.ai {
-    align-self: flex-end; background: var(--surface-2); border: 1px solid var(--border); border-bottom-left-radius: 4px;
-  }
+  .messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 85%; padding: 13px 16px; border-radius: 14px; font-size: 15px; white-space: pre-wrap; line-height: 1.75; }
+  .msg.user { align-self: flex-start; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.ai { align-self: flex-end; background: var(--surface-2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
   .msg img.preview { max-width: 220px; border-radius: 8px; display: block; margin-bottom: 8px; }
 
-  .quick-prompts {
-    padding: 8px 18px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border);
-  }
+  .quick-prompts { padding: 8px 18px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border); }
   .qp {
     white-space: nowrap; background: var(--surface-2); border: 1px solid var(--border);
     color: var(--muted); padding: 5px 12px; border-radius: 99px; font-size: 12px; cursor: pointer;
   }
   .qp:hover { border-color: var(--primary); color: var(--text); }
 
-  .chat-form {
-    padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-end;
-  }
-  .chat-form textarea {
-    flex: 1; resize: none; height: 48px; max-height: 120px;
-  }
+  .chat-form { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-end; }
+  .chat-form textarea { flex: 1; resize: none; height: 48px; max-height: 120px; }
 
-  /* Tracks & Study Planner Cards */
   .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
-    transition: 0.2s;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: 0.2s; }
   .card:hover { border-color: var(--primary); transform: translateY(-3px); }
   .card h3 { font-size: 18px; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
@@ -210,23 +170,16 @@
     padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
     align-items: center; justify-content: center; padding: 20px; z-index: 100;
   }
   .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    max-width: 460px; width: 100%; padding: 24px;
-  }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); max-width: 460px; width: 100%; padding: 24px; }
   .modal h3 { margin-bottom: 8px; font-size: 20px; }
   .modal p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 
-  footer {
-    border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
-    color: var(--muted); font-size: 14px; margin-top: 40px;
-  }
+  footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; }
 </style>
 </head>
 <body>
@@ -241,19 +194,19 @@
     </div>
     <div class="nav-actions">
       <div class="pill" title="نقاط المذاكرة">🔥 <span id="xpCount">0</span> XP</div>
-      <button class="icon-btn" id="openKeyModal">🔑 مفتاح OpenAI</button>
+      <button class="icon-btn" id="openKeyModal">🔑 مفتاح Gemini المجاني</button>
       <button class="icon-btn" id="themeBtn">☀️</button>
     </div>
   </div>
 </nav>
 
 <header class="hero container">
-  <div class="tag">🇪🇬 مصمم خصيصًا لنظام البكالوريا المصرية الجديد</div>
+  <div class="tag">✨ يعمل مجانًا بالكامل عبر Google Gemini AI</div>
   <h1>افهم المنهج بعمق وحل أصعب الأسئلة مع <span>مدرّسك الشخصي</span></h1>
   <p>اسأل في أي مادة، ارفع صورة مسألة من كتابك، اطلب تلخيص درس، أو ولّد امتحان تدريبي فوري بالذكاء الاصطناعي.</p>
   <div class="hero-btns">
     <a href="#tutor" class="btn-main">ابدأ المذاكرة الآن 🚀</a>
-    <button class="btn-sec" id="heroKeyBtn">إعداد مفتاح OpenAI</button>
+    <button class="btn-sec" id="heroKeyBtn">إدخال مفتاح Gemini المجاني</button>
   </div>
 </header>
 
@@ -266,7 +219,6 @@
   </div>
 
   <div class="workspace">
-    <!-- Sidebar Controls -->
     <aside class="panel">
       <h3>🎛️ إعدادات الحصة</h3>
 
@@ -305,14 +257,13 @@
       </div>
 
       <div class="field" style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-        <label>حالة الاتصال بـ OpenAI</label>
+        <label>حالة الاتصال بـ Gemini</label>
         <div style="font-size:13px; color:var(--muted);" id="keyStatusText">
           <span class="status-dot" id="statusDot"></span>لم يتم إدخال المفتاح بعد
         </div>
       </div>
     </aside>
 
-    <!-- Chat Box -->
     <div class="chat-shell">
       <div class="chat-top">
         <strong id="activeHeader">الحصة الحالية: الفيزياء (حل مباشر)</strong>
@@ -321,10 +272,9 @@
 
       <div class="messages" id="chatLog">
         <div class="msg ai">أهلاً بيك في منصة نَبراس 👋
-أنا جاهز أساعدك في كل مواد البكالوريا المصرية.
-• اكتب سؤالك أو مسألتك تحت.
-• أو اضغط على 📷 لرفع صورة سؤال من الكتاب أو المذكرة.
-• تقدر تغيّر وضع المساعدة من القائمة الجانبية (حل مباشر، شرح من الصفر، تلخيص، أو اختبار).</div>
+أنا جاهز أساعدك مجانًا في كل مواد البكالوريا المصرية.
+• اضغط فوق على «🔑 مفتاح Gemini المجاني» وحط مفتاحك من Google AI Studio.
+• بعدها اكتب سؤالك أو ارفع صورة المسألة وهجاوبك فورًا!</div>
       </div>
 
       <div class="quick-prompts">
@@ -390,17 +340,16 @@
 </section>
 
 <footer>
-  <div class="container">نَبراس AI – منصة تعليمية مستقلة لطلاب البكالوريا المصرية • جاهزة للاستضافة على GitHub Pages</div>
+  <div class="container">نَبراس AI – منصة تعليمية مجانية لطلاب البكالوريا المصرية</div>
 </footer>
 
-<!-- API Key Modal -->
 <div class="modal-bg" id="keyModal">
   <div class="modal">
-    <h3>🔑 إعداد مفتاح OpenAI API</h3>
-    <p>يتم حفظ المفتاح محليًا في متصفحك فقط (LocalStorage) ولا يتم إرساله لأي جهة غير خوادم OpenAI الرسمية.</p>
+    <h3>🔑 إعداد مفتاح Google Gemini المجاني</h3>
+    <p>الصق مفتاح Gemini API هنا (يُحفظ في متصفحك فقط ولا يظهر لأي شخص):</p>
     <div class="field">
-      <label>مفتاح OpenAI (يبدأ بـ sk-)</label>
-      <input type="password" id="apiKeyInput" class="input" placeholder="sk-proj-..." dir="ltr">
+      <label>مفتاح Gemini API</label>
+      <input type="password" id="apiKeyInput" class="input" placeholder="AQ... أو AIza..." dir="ltr">
     </div>
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
       <button type="button" class="btn-sec" id="closeModalBtn" style="padding:9px 16px; font-size:14px;">إلغاء</button>
@@ -411,7 +360,6 @@
 
 <script>
 (function() {
-  // Theme Toggle
   const themeBtn = document.getElementById('themeBtn');
   themeBtn.onclick = () => {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -419,7 +367,6 @@
     themeBtn.textContent = isLight ? '☀️' : '🌙';
   };
 
-  // XP Counter
   let xp = parseInt(localStorage.getItem('nebras_xp') || '0', 10);
   const xpEl = document.getElementById('xpCount');
   const addXP = (n) => {
@@ -429,17 +376,19 @@
   };
   addXP(0);
 
-  // Key Modal Logic
   const keyModal = document.getElementById('keyModal');
   const apiKeyInput = document.getElementById('apiKeyInput');
-  const statusDot = document.getElementById('statusDot');
   const keyStatusText = document.getElementById('keyStatusText');
 
+  function isValidKey(k) {
+    return k && k.length > 20;
+  }
+
   function updateKeyUI() {
-    const k = localStorage.getItem('nebras_openai_key') || '';
+    const k = localStorage.getItem('nebras_gemini_key') || '';
     apiKeyInput.value = k;
-    if (k.startsWith('sk-')) {
-      keyStatusText.innerHTML = '<span class="status-dot ready"></span>متصل وجاهز للعمل';
+    if (isValidKey(k)) {
+      keyStatusText.innerHTML = '<span class="status-dot ready"></span>متصل وجاهز للعمل مجانًا';
     } else {
       keyStatusText.innerHTML = '<span class="status-dot"></span>لم يتم إدخال المفتاح بعد';
     }
@@ -451,23 +400,17 @@
   document.getElementById('closeModalBtn').onclick = () => keyModal.classList.remove('open');
   document.getElementById('saveKeyBtn').onclick = () => {
     const val = apiKeyInput.value.trim();
-    if (!val.startsWith('sk-')) {
-      alert('من فضلك أدخل مفتاح OpenAI صحيح يبدأ بـ sk-');
+    if (!isValidKey(val)) {
+      alert('من فضلك الصق مفتاح Gemini API الصحيح كاملاً');
       return;
     }
-    localStorage.setItem('nebras_openai_key', val);
+    localStorage.setItem('nebras_gemini_key', val);
     updateKeyUI();
     keyModal.classList.remove('open');
   };
 
-  // Modes & Subjects
   let currentMode = 'solve';
-  const modeNames = {
-    solve: 'حل مباشر',
-    explain: 'شرح من الصفر',
-    summary: 'تلخيص درس',
-    quiz: 'اختبرني'
-  };
+  const modeNames = { solve: 'حل مباشر', explain: 'شرح من الصفر', summary: 'تلخيص درس', quiz: 'اختبرني' };
   const subjectSel = document.getElementById('subjectSel');
   const activeHeader = document.getElementById('activeHeader');
 
@@ -493,7 +436,6 @@
     };
   });
 
-  // Chat Engine
   const chatLog = document.getElementById('chatLog');
   const promptInput = document.getElementById('promptInput');
   const imgInput = document.getElementById('imgInput');
@@ -503,9 +445,7 @@
   let isSending = false;
 
   imgBtn.onclick = () => imgInput.click();
-  imgInput.onchange = () => {
-    imgBtn.textContent = imgInput.files[0] ? '✅' : '📷';
-  };
+  imgInput.onchange = () => { imgBtn.textContent = imgInput.files[0] ? '✅' : '📷'; };
 
   document.getElementById('clearChatBtn').onclick = () => {
     history = [];
@@ -513,10 +453,7 @@
   };
 
   document.querySelectorAll('.qp').forEach(btn => {
-    btn.onclick = () => {
-      promptInput.value = btn.dataset.text;
-      promptInput.focus();
-    };
+    btn.onclick = () => { promptInput.value = btn.dataset.text; promptInput.focus(); };
   });
 
   document.getElementById('genPlanBtn').onclick = () => {
@@ -551,10 +488,14 @@
     return span;
   }
 
-  function toDataURL(file) {
+  function fileToBase64Parts(file) {
     return new Promise((res, rej) => {
       const r = new FileReader();
-      r.onload = () => res(r.result);
+      r.onload = () => {
+        const result = r.result;
+        const base64Data = result.split(',')[1];
+        res({ dataUrl: result, mimeType: file.type || 'image/jpeg', base64Data });
+      };
       r.onerror = rej;
       r.readAsDataURL(file);
     });
@@ -564,8 +505,8 @@
     e.preventDefault();
     if (isSending) return;
 
-    const apiKey = localStorage.getItem('nebras_openai_key') || '';
-    if (!apiKey.startsWith('sk-')) {
+    const apiKey = localStorage.getItem('nebras_gemini_key') || '';
+    if (!isValidKey(apiKey)) {
       keyModal.classList.add('open');
       return;
     }
@@ -578,12 +519,12 @@
     sendBtn.disabled = true;
     promptInput.value = '';
 
-    let dataUrl = null;
+    let imgObj = null;
     if (file) {
-      dataUrl = await toDataURL(file);
+      imgObj = await fileToBase64Parts(file);
     }
 
-    appendMessage('user', text || 'حل السؤال الموجود في الصورة', dataUrl);
+    appendMessage('user', text || 'حل السؤال الموجود في الصورة', imgObj ? imgObj.dataUrl : null);
 
     const modeInstructions = {
       solve: 'ابدأ بالإجابة النهائية المباشرة في سطر واحد بعنوان «الإجابة:» ثم اشرح خطوات الحل بوضوح.',
@@ -598,42 +539,37 @@
 المطلوب في هذه الجلسة: ${modeInstructions[currentMode]}
 كن دقيقًا علميًا، وإذا لم تكن متأكدًا من معلومة فاذكر ذلك بوضوح.`;
 
-    const userPayload = dataUrl
-      ? [
-          { type: 'text', text: text || 'اقرأ السؤال الموجود في الصورة وحله بالتفصيل.' },
-          { type: 'image_url', image_url: { url: dataUrl } }
-        ]
-      : text;
+    const parts = [{ text: text || 'اقرأ السؤال الموجود في الصورة وحله بالتفصيل.' }];
+    if (imgObj) {
+      parts.push({ inline_data: { mime_type: imgObj.mimeType, data: imgObj.base64Data } });
+    }
 
-    history.push({ role: 'user', content: userPayload });
-    const messages = [{ role: 'system', content: sysPrompt }, ...history];
+    history.push({ role: 'user', parts: parts });
     const replySpan = appendMessage('ai', 'جاري التفكير وكتابة الإجابة...');
 
     try {
-      const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + apiKey
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          messages: messages,
-          temperature: 0.4
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: history,
+          generationConfig: { temperature: 0.4 }
         })
       });
 
       const data = await resp.json();
       if (!resp.ok) {
-        throw new Error(data.error?.message || 'خطأ في الاتصال بـ OpenAI');
+        throw new Error(data.error?.message || 'خطأ في الاتصال بـ Google Gemini');
       }
 
-      const answer = data.choices[0].message.content;
+      const answer = data.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
       replySpan.textContent = answer;
       chatLog.scrollTop = chatLog.scrollHeight;
 
-      history[history.length - 1] = { role: 'user', content: text || '[صورة سؤال]' };
-      history.push({ role: 'assistant', content: answer });
+      history[history.length - 1] = { role: 'user', parts: [{ text: text || '[صورة سؤال]' }] };
+      history.push({ role: 'model', parts: [{ text: answer }] });
       addXP(15);
     } catch (err) {
       history.pop();
